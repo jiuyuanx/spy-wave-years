@@ -708,7 +708,8 @@ function render() {
       const line = tgbM ? (TGB_FIX + TGB_PCT / 100 * pkArr[i]) : (tcM ? (TC_PCT / 100 * pkArr[i]) : (tallM ? (GB_FIX + TALL_PCT / 100 * pkArr[i]) : (GB_FIX + GB_PCT / 100 * pkArr[i])));
       const gb = pkArr[i] - curArr[i];
       if (stage === 0) {
-        if (pkArr[i] >= (tgbM ? TGB_GATE : (tcM ? tcGate(i, dd.atr) : (tallM ? GATE_FIX : pmGateGb(i, dd.atr)))) && gb >= line && (tgbM || !WIN_ON || (ageArr[i] !== null && ageArr[i] >= WIN_S && ageArr[i] <= WIN_E))) {
+        const hiSupM = (typeof HIATR_GATE !== 'undefined' && HIATR_GATE && dd.hi && i < dd.hi.length && dd.hi[i] && (HIATR_GATE === 'src' ? ('src' in t) : !!t.ctr0));  // 高 ATR 状态内不点红点 (显示回放补漏, 与 bothTrade/钱路同口径, 2026-12-26)
+        if (!hiSupM && pkArr[i] >= (tgbM ? TGB_GATE : (tcM ? tcGate(i, dd.atr) : (tallM ? GATE_FIX : pmGateGb(i, dd.atr)))) && gb >= line && (tgbM || !WIN_ON || (ageArr[i] !== null && ageArr[i] >= WIN_S && ageArr[i] <= WIN_E))) {
           redI = i; cyc++;
           pushGb([i, gbArr[i]]);
           gbEv[i] = (tgbM ? '顺势午间止盈触发' : (tcM ? '顺势回吐止盈触发' : (tallM ? '顺势止盈触发' : '回吐止盈触发'))) + (cyc > 1 ? ' · 第 ' + cyc + ' 轮' : '') + ' · 回吐 ' + gb.toFixed(1) + ' ≥ 线 ' + line.toFixed(1) + ' (峰值 ' + pkArr[i].toFixed(1) + ')';
